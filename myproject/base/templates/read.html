@@ -1,0 +1,53 @@
+{% extends 'main.html' %}
+{% block content %}
+<h2>All Articles</h2>
+
+<form method="GET">
+    <input type="text" name="q" value="{{ search }}" placeholder="Search by name or description...">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Image</th>
+        <th>Video</th>
+        <th>Actions</th>
+    </tr>
+    {% for article in data %}
+    <tr>
+        <td>{{ article.name }}</td>
+        <td>{{ article.desc }}</td>
+        <td>{{ article.article_type.category }}</td>
+        <td>
+            {% if article.image %}
+                <img src="{{ article.image.url }}" width="100">
+            {% else %}
+                No Image
+            {% endif %}
+        </td>
+        <td>
+            {% if article.video %}
+                <video width="150" controls>
+                    <source src="{{ article.video.url }}">
+                </video>
+            {% else %}
+                No Video
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'update' article.id %}">✏️ Edit</a> |
+            <a href="{% url 'delete' article.id %}">❌ Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+        <tr><td colspan="6">No articles found.</td></tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'home' %}">➕ Create New Article</a>
+{% endblock %}

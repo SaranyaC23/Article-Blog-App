@@ -1,0 +1,31 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h2 class="heading">🆕 Create Category (Standard)</h2>
+
+<form method="POST" id="categoryForm" class="fade-form">
+    {% csrf_token %}
+    <label for="category">Category Name:</label><br>
+    <input type="text" name="category" id="category" required><br><br>
+    <button type="submit" class="submit-btn">Create</button>
+</form>
+
+<a class="view-link" href="{% url 'category_list' %}">📂 View All Categories</a>
+
+<script>
+    // Animate form fade-in on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('categoryForm');
+        form.classList.add('fade-in');
+    });
+
+    // Add a pop effect on submit button hover
+    const btn = document.querySelector('.submit-btn');
+    btn.addEventListener('mouseenter', () => {
+        btn.classList.add('hovered');
+    });
+    btn.addEventListener('mouseleave', () => {
+        btn.classList.remove('hovered');
+    });
+</script>
+{% endblock %}

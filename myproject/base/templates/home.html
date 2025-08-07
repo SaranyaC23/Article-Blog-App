@@ -1,0 +1,47 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h2 class="heading">📝 Create Article</h2>
+
+<form method="POST" enctype="multipart/form-data" id="articleForm" class="fade-form">
+    {% csrf_token %}
+    
+    <label for="name">Name:</label><br>
+    <input type="text" name="name" id="name" required><br><br>
+
+    <label for="desc">Description:</label><br>
+    <textarea name="desc" id="desc" required></textarea><br><br>
+
+    <label for="article_type">Category:</label><br>
+    <select name="article_type" id="article_type" required>
+        <option value="">-- Select Category --</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.category }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label for="image">Image:</label><br>
+    <input type="file" name="image" id="image"><br><br>
+
+    <label for="video">Video:</label><br>
+    <input type="file" name="video" id="video"><br><br>
+
+    <button type="submit" class="submit-btn">🚀 Submit</button>
+</form>
+
+<a href="{% url 'read' %}" class="view-link">📄 View All Articles</a>
+
+<script>
+    // Animate form on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('articleForm').classList.add('fade-in');
+    });
+
+    // Button hover effect
+    const btn = document.querySelector('.submit-btn');
+    if (btn) {
+        btn.addEventListener('mouseenter', () => btn.classList.add('hovered'));
+        btn.addEventListener('mouseleave', () => btn.classList.remove('hovered'));
+    }
+</script>
+{% endblock %}

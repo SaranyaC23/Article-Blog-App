@@ -1,0 +1,31 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h2 class="heading">⚠️ Confirm Delete</h2>
+
+<div class="confirm-box fade-box">
+    <p>Are you sure you want to delete the article <strong>"{{ data.name }}"</strong>?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">✅ Yes, Delete</button>
+        <a href="{% url 'read' %}">
+            <button type="button" class="cancel-btn">❌ Cancel</button>
+        </a>
+    </form>
+</div>
+
+<script>
+    // Animate confirmation box on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const box = document.querySelector('.confirm-box');
+        box.classList.add('fade-in');
+    });
+
+    // Pop effect on buttons
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('mouseenter', () => btn.classList.add('hovered'));
+        btn.addEventListener('mouseleave', () => btn.classList.remove('hovered'));
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<h2 class="heading">📂 All Categories</h2>
+
+{% if data %}
+    <ul class="category-list" id="categoryList">
+        {% for cat in data %}
+            <li class="category-item">📌 {{ cat.category }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No categories available.</p>
+{% endif %}
+
+<a class="add-category-btn" href="{% url 'create_category' %}">➕ Add Category</a>
+
+<script>
+    // Animate list items on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const items = document.querySelectorAll('.category-item');
+        items.forEach((item, index) => {
+            setTimeout(() => {
+                item.classList.add('fade-in');
+            }, index * 150);
+        });
+    });
+
+    // Button hover effect using JS (optional – just an example)
+    const btn = document.querySelector('.add-category-btn');
+    if (btn) {
+        btn.addEventListener('mouseenter', () => {
+            btn.classList.add('hovered');
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.classList.remove('hovered');
+        });
+    }
+</script>
+{% endblock %}

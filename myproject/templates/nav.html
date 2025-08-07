@@ -1,0 +1,44 @@
+<div class="nav-links" id="navLinks">
+        {% if user.is_authenticated %}
+            <a href="{% url 'home' %}" class="nav-item">🏠 Create Article</a>
+            <a href="{% url 'read' %}" class="nav-item">📄 Read Articles</a>
+            <a href="{% url 'article_history' %}" class="nav-item">🕘 View History</a>
+            <a href="{% url 'create_category' %}" class="nav-item">➕ Add Category</a>
+            <a href="{% url 'category_list' %}" class="nav-item">🗂️ View Categories</a>
+            <a href="{% url 'profile' %}" class="nav-item">🙋‍♀️ Profile</a>
+            <a href="{% url 'signout' %}" class="nav-item">🚪 Logout</a>
+            
+        {% else %}
+            <a href="{% url 'signup' %}" class="nav-item">📝 Register</a>
+            <a href="{% url 'signin' %}" class="nav-item">🔑 Login</a>
+        {% endif %}
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<script>
+  function toggleMenu() {
+    const navLinks = document.getElementById("navLinks");
+    navLinks.classList.toggle("active");
+  }
+
+  // Animate links on load
+  window.addEventListener('DOMContentLoaded', () => {
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach((link, index) => {
+      setTimeout(() => {
+        link.classList.add('slide-in');
+      }, index * 100);
+    });
+  });
+
+  // Highlight active link
+  const links = document.querySelectorAll('.nav-item');
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      links.forEach(l => l.classList.remove('active-link'));
+      link.classList.add('active-link');
+    });
+  });
+</script>

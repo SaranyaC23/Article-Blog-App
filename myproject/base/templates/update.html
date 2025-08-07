@@ -1,0 +1,60 @@
+{% extends 'main.html' %}
+{% block content %}
+<!-- Add animation CSS file -->
+
+<h2 id="animated-heading">Update Article</h2>
+
+<form method="POST" enctype="multipart/form-data" class="animated-form">
+    {% csrf_token %}
+    
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ data.name }}" required><br><br>
+
+    <label>Description:</label>
+    <textarea name="desc" required>{{ data.desc }}</textarea><br><br>
+
+    <label>Category:</label>
+    <select name="article_type" required>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if cat.id == data.article_type.id %}selected{% endif %}>{{ cat.category }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Current Image:</label><br>
+    {% if data.image %}
+        <img src="{{ data.image.url }}" width="100"><br>
+    {% else %}
+        No image uploaded.<br>
+    {% endif %}
+    <input type="file" name="image"><br><br>
+
+    <label>Current Video:</label><br>
+    {% if data.video %}
+        <video width="150" controls>
+            <source src="{{ data.video.url }}">
+        </video><br>
+    {% else %}
+        No video uploaded.<br>
+    {% endif %}
+    <input type="file" name="video"><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<a href="{% url 'read' %}">🔙 Back to Articles</a>
+
+<!-- JavaScript for animation -->
+<script>
+    // Add fade-in animation after a delay
+    document.addEventListener("DOMContentLoaded", function() {
+        const form = document.querySelector(".animated-form");
+        const heading = document.getElementById("animated-heading");
+
+        // Fade in form
+        form.classList.add("fade-in");
+
+        // Floating animation to heading
+        heading.classList.add("float-animation");
+    });
+</script>
+{% endblock %}

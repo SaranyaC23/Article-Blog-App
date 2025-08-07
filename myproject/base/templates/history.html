@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<h2 class="fade-in-heading">🕘 Deleted Articles History</h2>
+
+<table border="1" cellpadding="10" class="fade-in-table">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Deleted At</th>
+        <th>Actions</th>
+    </tr>
+    {% for article in data %}
+    <tr class="fade-in-row">
+        <td>{{ article.name }}</td>
+        <td>{{ article.desc }}</td>
+        <td>{{ article.article_type.category }}</td>
+        <td>{{ article.deleted_at }}</td>
+        <td>
+            <a href="{% url 'restore_article' article.id %}">♻️ Restore</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No deleted articles found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a class="fade-in-link" href="{% url 'read' %}">🔙 Back to Articles</a>
+
+<!-- JavaScript Animation -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const rows = document.querySelectorAll(".fade-in-row");
+        rows.forEach((row, index) => {
+            setTimeout(() => {
+                row.classList.add("show");
+            }, 150 * index);
+        });
+
+        document.querySelector(".fade-in-heading").classList.add("show");
+        document.querySelector(".fade-in-table").classList.add("show");
+        document.querySelector(".fade-in-link").classList.add("show");
+    });
+</script>
+{% endblock %}
